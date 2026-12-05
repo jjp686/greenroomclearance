@@ -1505,6 +1505,62 @@ button, input, textarea, select {
   color: #fff;
 }
 
+.sidebar-facebook-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0 2.5rem 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-facebook-btn:hover,
+.sidebar-facebook-btn:focus-visible {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .sidebar-whatsapp-btn { margin-bottom: 0.6rem; }
+  .sidebar-facebook-btn { margin: 0 0 2.5rem 0; }
+}
+
+/* Footer social icons */
+.footer-social {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  background: var(--color-accent-gold);
+  border-color: var(--color-accent-gold);
+  color: var(--color-primary-950);
+}
+
 /* Floating WhatsApp button */
 .whatsapp-float {
   position: fixed;
