@@ -1471,6 +1471,40 @@ button, input, textarea, select {
   text-decoration: underline;
 }
 
+/* WhatsApp button inside the Get in touch box */
+.sidebar-header p:has(+ .sidebar-whatsapp-note) {
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-header .sidebar-whatsapp-note {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sidebar-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  margin-bottom: 2.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sidebar-whatsapp-btn:hover,
+.sidebar-whatsapp-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  color: #fff;
+}
+
 /* Floating WhatsApp button */
 .whatsapp-float {
   position: fixed;

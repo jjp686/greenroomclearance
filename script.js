@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
     4: {
       badge: "Phase 04 of 05",
       title: "Collection and Clearance",
-      desc: "Our insured team coordinates the physical pack-down and removal on your preferred schedule—ensuring prompt removal without interrupting your daily business operations.",
-      highlight: "Insured & Seamless Logistics",
+      desc: "We coordinate the physical pack-down and removal on your preferred schedule—ensuring prompt removal without interrupting your daily business operations.",
+      highlight: "Careful & Seamless Logistics",
       iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>`,
       checklist: [
         "Careful disconnection, de-rigging, and protective packing",
