@@ -189,6 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pill.classList.add('selected');
       
       const scopeType = pill.getAttribute('data-scope');
+      const scopeInput = document.getElementById('form-scope');
+      if (scopeInput) scopeInput.value = scopeType;
       if (subjectInput && !subjectInput.value.trim()) {
         subjectInput.value = `Surplus Clearance: ${scopeType}`;
       }
@@ -202,10 +204,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitBtn = document.getElementById('form-submit-btn');
   const submissionModal = document.getElementById('submission-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
+  const errorBox = document.getElementById('form-error-message');
+
+  // Formspree form "Green Room Clearance Enquiries" (sends to jamie@greenroomclearance.com)
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moewqvav';
+
+  function showFormError(message) {
+    if (!errorBox) return;
+    errorBox.innerHTML = message;
+    errorBox.hidden = false;
+  }
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (errorBox) errorBox.hidden = true;
 
       // Check honeypot anti-spam
       const honeypot = document.getElementById('form-honeypot');
@@ -231,23 +244,45 @@ document.addEventListener('DOMContentLoaded', () => {
         <span>Sending Enquiry...</span>
       `;
 
-      // Simulate instantaneous graceful server dispatch
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        
-        // Show thank you modal
-        if (submissionModal) {
-          submissionModal.classList.add('active');
-        }
-        form.reset();
-        
-        // Reset first scope pill
-        scopePills.forEach((p, idx) => {
-          if (idx === 0) p.classList.add('selected');
-          else p.classList.remove('selected');
+      // Send the enquiry to Formspree, which emails it on
+      const formData = new FormData(form);
+      formData.delete('website'); // honeypot field, not needed in the email
+      formData.append('_subject', `Website enquiry: ${formData.get('subject') || 'Clearance request'}`);
+
+      let sent = false;
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
         });
-      }, 700);
+        sent = response.ok;
+      } catch (err) {
+        sent = false;
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+
+      if (!sent) {
+        // Keep what they typed so nothing is lost
+        showFormError('Sorry, your enquiry could not be sent just now. Please try again, or email us directly at <a href="mailto:jamie@greenroomclearance.com">jamie@greenroomclearance.com</a>.');
+        return;
+      }
+
+      // Show thank you modal
+      if (submissionModal) {
+        submissionModal.classList.add('active');
+      }
+      form.reset();
+
+      // Reset first scope pill
+      scopePills.forEach((p, idx) => {
+        if (idx === 0) p.classList.add('selected');
+        else p.classList.remove('selected');
+      });
+      const scopeInput = document.getElementById('form-scope');
+      if (scopeInput && scopePills[0]) scopeInput.value = scopePills[0].getAttribute('data-scope');
     });
   }
 

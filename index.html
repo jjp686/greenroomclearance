@@ -28,6 +28,7 @@
     "name": "Green Room Clearance",
     "url": "https://greenroomclearance.com",
     "email": "jamie@greenroomclearance.com",
+    "telephone": "+44 7708 275845",
     "areaServed": ["Bournemouth", "Christchurch", "Poole", "Dorset"],
     "parentOrganization": { "@type": "Organization", "name": "Purbeck Digital", "url": "https://purbeckdigital.com" }
   }
@@ -649,6 +650,22 @@
                 <div class="direct-item">
                   <div class="direct-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div class="direct-info">
+                    <div class="label">Phone &amp; WhatsApp</div>
+                    <div class="value">
+                      <a href="tel:+447708275845">07708 275845</a>
+                      &middot;
+                      <a href="https://wa.me/447708275845" target="_blank" rel="noopener">WhatsApp us</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="direct-item">
+                  <div class="direct-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <circle cx="12" cy="12" r="10"></circle>
                       <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
@@ -742,8 +759,13 @@
                 <textarea id="form-message" name="message" class="form-textarea" placeholder="Please provide location, quantities, approximate timescales and a brief overview of the equipment to be cleared..." required></textarea>
               </div>
 
+              <!-- Selected clearance type (set by the scope pills) -->
+              <input type="hidden" name="clearance_type" id="form-scope" value="AV Equipment">
+
               <!-- Anti-spam honeypot -->
               <input type="text" name="website" id="form-honeypot" style="display:none;" tabindex="-1" autocomplete="off">
+
+              <p class="form-error-message" id="form-error-message" role="alert" hidden></p>
 
               <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary" id="form-submit-btn">
@@ -831,6 +853,7 @@
           <h5>Direct Contact</h5>
           <ul class="footer-links">
             <li><a href="mailto:jamie@greenroomclearance.com">jamie@greenroomclearance.com</a></li>
+            <li><a href="tel:+447708275845">07708 275845</a></li>
             <li><a href="https://www.greenroomclearance.com" target="_blank" rel="noopener">www.greenroomclearance.com</a></li>
             <li><a href="#contact">24hr Response Commitment</a></li>
             <li><a href="#how-it-works">Request a Site Visit</a></li>
@@ -841,7 +864,7 @@
       <div class="footer-bottom">
         <div>
           <div>Part of <a href="https://purbeckdigital.com" class="footer-parent-link">Purbeck Digital</a></div>
-          <div>&copy; 2026 Jamie Wright trading as Purbeck Digital. The Paddocks, Wimborne, BH21 2BZ.</div>
+          <div>&copy; 2026 Green Room Clearance, a trading name of Purbeck Digital. The Paddocks, Wimborne, BH21 2BZ.</div>
         </div>
         <div>
           <a href="privacy.html" class="footer-parent-link">Privacy policy</a> &middot; Regional Service: Bournemouth, Christchurch &amp; Poole
@@ -849,6 +872,13 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/447708275845?text=Hi%20Green%20Room%20Clearance%2C%20I%27d%20like%20to%20discuss%20a%20clearance." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor">
+      <path d="M16.004 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16.004 29C23.18 29 29 23.18 29 16S23.18 3 16.004 3zm0 23.62c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.95 1.03 1.05-3.85-.27-.4A10.6 10.6 0 0 1 5.38 16c0-5.86 4.77-10.62 10.63-10.62 5.85 0 10.61 4.76 10.61 10.62 0 5.86-4.76 10.62-10.62 10.62zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
 
   <script src="script.js"></script>
 </body>
