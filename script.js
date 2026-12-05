@@ -343,6 +343,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
+  // Before / after slider
+  // ==========================================================================
+  const baSlider = document.getElementById('ba-slider');
+  const baRange = baSlider ? baSlider.querySelector('.ba-range') : null;
+
+  if (baSlider && baRange) {
+    const setPos = value => baSlider.style.setProperty('--pos', `${value}%`);
+    let baTouched = false;
+
+    baRange.addEventListener('input', () => {
+      baTouched = true;
+      baSlider.classList.remove('is-animating');
+      setPos(baRange.value);
+    });
+
+    // A gentle nudge the first time it scrolls into view, so people know it moves
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const baObserver = new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        const steps = [25, 75, 50];
+        steps.forEach((value, i) => {
+          setTimeout(() => {
+            if (baTouched) return;
+            baSlider.classList.add('is-animating');
+            baRange.value = value;
+            setPos(value);
+            if (i === steps.length - 1) {
+              setTimeout(() => baSlider.classList.remove('is-animating'), 950);
+            }
+          }, 600 + i * 1000);
+        });
+      }, { threshold: 0.6 });
+      baObserver.observe(baSlider);
+    }
+  }
+
+  // ==========================================================================
   // Scroll reveal: sections and cards fade up as they come into view
   // ==========================================================================
   const revealGroups = [
