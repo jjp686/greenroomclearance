@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const errorBox = document.getElementById('form-error-message');
 
-  // Formspree form "Green Room Clearance Enquiries" (sends to jamie@greenroomclearance.com)
+  // Formspree form "Green Room Clearance Enquiries"
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moewqvav';
 
   function showFormError(message) {
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!sent) {
         // Keep what they typed so nothing is lost
-        showFormError('Sorry, your enquiry could not be sent just now. Please try again, or email us directly at <a href="mailto:jamie@greenroomclearance.com">jamie@greenroomclearance.com</a>.');
+        showFormError('Sorry, your enquiry could not be sent just now. Please try again, or call or WhatsApp us on <a href="tel:+447708275845">07708 275845</a>.');
         return;
       }
 
