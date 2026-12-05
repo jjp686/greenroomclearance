@@ -21,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,7 +98,7 @@
           </div>
 
           <h1 class="hero-title" id="hero-main-title">
-            Commercial Stock Clearance <span class="highlight">Made Simple.</span>
+            <span class="hw" style="--i:0">Commercial</span> <span class="hw" style="--i:1">Stock</span> <span class="hw" style="--i:2">Clearance</span> <span class="highlight hw" style="--i:3">Made Simple.</span>
           </h1>
 
           <p class="hero-subtitle">
@@ -179,6 +180,18 @@
         </div>
       </div>
     </section>
+
+    <!-- Scrolling trust strip -->
+    <div class="trust-marquee" aria-label="What we clear and where we work">
+      <div class="trust-marquee-track">
+        <ul class="trust-marquee-list">
+          <li>Office IT</li><li>Meeting room AV</li><li>Surplus stock</li><li>Office moves</li><li>Lease handovers</li><li>Bournemouth</li><li>Christchurch</li><li>Poole</li><li>Call or WhatsApp 07708 275845</li>
+        </ul>
+        <ul class="trust-marquee-list" aria-hidden="true">
+          <li>Office IT</li><li>Meeting room AV</li><li>Surplus stock</li><li>Office moves</li><li>Lease handovers</li><li>Bournemouth</li><li>Christchurch</li><li>Poole</li><li>Call or WhatsApp 07708 275845</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- ==========================================================================
          REGIONAL TRUST & STATS BANNER
@@ -472,6 +485,7 @@
         <div class="process-steps-container">
           <!-- Step Nav Tabs -->
           <div class="process-nav-tabs" role="tablist">
+            <span class="process-line-fill" aria-hidden="true"></span>
             <button class="step-nav-btn active" data-step="1" role="tab" aria-selected="true" id="tab-step-1">
               <span class="step-num-circle">1</span>
               <span class="step-nav-label">Initial Discussion</span>

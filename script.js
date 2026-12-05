@@ -158,20 +158,64 @@ document.addEventListener('DOMContentLoaded', () => {
       stepCardDisplay.style.transform = 'translateY(0)';
     }, 180);
 
-    // Update active tab button
+    // Update active tab button; earlier steps are marked done
     stepNavBtns.forEach(btn => {
-      if (btn.getAttribute('data-step') === String(stepNumber)) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-      } else {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-selected', 'false');
-      }
+      const n = Number(btn.getAttribute('data-step'));
+      btn.classList.toggle('active', n === Number(stepNumber));
+      btn.classList.toggle('done', n < Number(stepNumber));
+      btn.setAttribute('aria-selected', n === Number(stepNumber) ? 'true' : 'false');
     });
+    currentStep = Number(stepNumber);
+    updateProcessLine();
+  }
+
+  // Progress line that fills from step 1 to the active step
+  const processTabs = document.querySelector('.process-nav-tabs');
+  const processLineFill = document.querySelector('.process-line-fill');
+  let currentStep = 1;
+
+  function updateProcessLine() {
+    if (!processTabs || !processLineFill) return;
+    const active = document.querySelector(`.step-nav-btn[data-step="${currentStep}"] .step-num-circle`);
+    if (!active) return;
+    const tabsBox = processTabs.getBoundingClientRect();
+    const circleBox = active.getBoundingClientRect();
+    const centre = circleBox.left + circleBox.width / 2 - tabsBox.left;
+    processLineFill.style.width = `${Math.max(0, centre - 30)}px`;
+  }
+  window.addEventListener('resize', updateProcessLine);
+  updateProcessLine();
+
+  // Auto-play the steps once when the section scrolls into view; any click stops it
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoPlayTimer = null;
+  let userTookOver = false;
+
+  function stopAutoPlay() {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+  }
+
+  if (processTabs && 'IntersectionObserver' in window && !reduceMotion) {
+    const processObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !userTookOver && !autoPlayTimer) {
+          autoPlayTimer = setInterval(() => {
+            if (currentStep >= stepNavBtns.length) { stopAutoPlay(); userTookOver = true; return; }
+            renderStep(currentStep + 1);
+          }, 4500);
+        } else if (!entry.isIntersecting) {
+          stopAutoPlay();
+        }
+      });
+    }, { threshold: 0.5 });
+    processObserver.observe(document.getElementById('step-card-display') || processTabs);
   }
 
   stepNavBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      userTookOver = true;
+      stopAutoPlay();
       const step = btn.getAttribute('data-step');
       renderStep(step);
     });
@@ -296,6 +340,47 @@ document.addEventListener('DOMContentLoaded', () => {
         submissionModal.classList.remove('active');
       }
     });
+  }
+
+  // ==========================================================================
+  // Scroll reveal: sections and cards fade up as they come into view
+  // ==========================================================================
+  const revealGroups = [
+    '.section-header',
+    '.stats-grid .stat-item',
+    '.bento-grid .bento-card',
+    '.sectors-grid .sector-card',
+    '.sector-callout',
+    '.process-steps-container',
+    '.why-grid .why-pillar-card',
+    '.contact-card-wrapper'
+  ];
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealEls = [];
+    revealGroups.forEach(selector => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', i % 6); // stagger siblings, capped
+        revealEls.push(el);
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-visible');
+        obs.unobserve(el);
+        // Once shown, hand control back to the element's own hover transitions
+        setTimeout(() => {
+          el.classList.remove('reveal', 'is-visible');
+          el.style.removeProperty('--d');
+        }, 1400);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
   }
 });
 
